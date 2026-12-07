@@ -43,8 +43,8 @@ char* read_input(const char* path){
 }
 
 typedef struct {
-	uint32_t key;
-	uint32_t value;
+    uint32_t key;
+    uint32_t value;
 } FreqMap;
 
 
@@ -98,8 +98,8 @@ int main(void) {
 
     printf("Final key: %d\n", final);
     printf("a: %d\n", fmap[0].key);
-	printf("b: %d\n", fmap[1].key);
-	printf("c: %d\n", fmap[2].key);
+    printf("b: %d\n", fmap[1].key);
+    printf("c: %d\n", fmap[2].key);
 
     return 0;
 }
