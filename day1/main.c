@@ -1,46 +1,6 @@
-#include <stdio.h>
-#include <stdint.h>
-#include <stdlib.h>
-
+#include "../aoc_helpers.h"
 #define STB_DS_IMPLEMENTATION
 #include "../stb_ds.h"
-
-int64_t atoint64(const char *str, int n) {
-    int64_t result = 0;
-    int64_t sign = 1;
-    int i = 0;
-
-    if(str[0] != '\0' && str[0] == '-'){
-        sign = -1;
-        i++;
-    }
-
-    while (i < n && str[i] != '\0') {
-        result = result * 10 + (str[i] - '0');
-        i++;
-    }
-
-    return result * sign;
-}
-
-char* read_input(const char* path){
-    FILE *fp = fopen(path, "r");
-    int ch;
-
-    if (fp == NULL){
-        printf("Unable to open file.");
-        return NULL;
-    }
-
-    char* file_data = NULL;
-
-    while ((ch = fgetc(fp)) != EOF)
-        arrput(file_data, (char)ch);
-    arrput(file_data, 0);
-    fclose(fp);
-
-    return file_data;
-}
 
 typedef struct {
 	uint32_t key;
@@ -62,7 +22,7 @@ int comp(const void *a, const void *b) {
 
 
 int main(void) {
-    char* input = read_input("./input");
+    char* input = read_input("../inputs/day1");
     if (!input) return 1;
 
     FreqMap* fmap = NULL;
@@ -100,6 +60,8 @@ int main(void) {
     printf("a: %d\n", fmap[0].key);
 	printf("b: %d\n", fmap[1].key);
 	printf("c: %d\n", fmap[2].key);
+
+    hmfree(fmap);
 
     return 0;
 }
