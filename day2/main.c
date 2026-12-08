@@ -17,7 +17,7 @@ int comp(const void *a, const void *b) {
     int ypos = 0;
     const char waypoints[6] = {'o', 'y', 'g', 'b', 'v', 'r'};
     while(waypoints[xpos] != x && xpos < 6) xpos++;
-    while(waypoints[ypos] != y && xpos < 6) ypos++;
+    while(waypoints[ypos] != y && ypos < 6) ypos++;
     if (xpos < ypos){
     	return 1;
    	}
