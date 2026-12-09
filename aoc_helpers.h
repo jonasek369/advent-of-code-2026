@@ -25,6 +25,50 @@ int64_t atoint64(const char *str, int n) {
     return result * sign;
 }
 
+#ifdef __linux__
+void itoa(int num, char *str, int base) {
+    int i = 0;
+    int isNegative = 0;
+
+    if (num == 0) {
+        str[i++] = '0';
+        str[i] = '\0';
+        return;
+    }
+
+    if (num < 0 && base == 10) {
+        isNegative = 1;
+        num = -num;
+    }
+
+    while (num > 0) {
+        int remainder = num % base;
+
+        if (remainder < 10)
+            str[i++] = remainder + '0';
+        else
+            str[i++] = remainder - 10 + 'A';
+
+        num /= base;
+    }
+
+    if (isNegative) {
+        str[i++] = '-';
+    }
+
+    str[i] = '\0';
+
+    int start = 0, end = i - 1;
+    while (start < end) {
+        char temp = str[start];
+        str[start] = str[end];
+        str[end] = temp;
+        start++;
+        end--;
+    }
+}
+#endif
+
 char* read_input(const char* path){
     FILE *fp = fopen(path, "r");
     int ch;

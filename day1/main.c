@@ -1,6 +1,4 @@
 #include "../aoc_helpers.h"
-#define STB_DS_IMPLEMENTATION
-#include "../stb_ds.h"
 
 typedef struct {
 	uint32_t key;
